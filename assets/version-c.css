@@ -1,9 +1,14 @@
 /* C keeps A's scenes and videos, with a calmer reading and navigation rhythm. */
-:root { --footer-height: 98px; --copy-gutter: clamp(28px,7vw,120px); --slide-transition: .35s; }
+:root { --header-height: 56px; --footer-height: 98px; --copy-gutter: clamp(28px,7vw,120px); --slide-transition: .35s; }
 html, body { width: 100%; overflow-x: clip; }
 button, select, input { font: inherit; }
 button { touch-action: manipulation; }
 .nav { gap: 10px; min-width: 0; }
+/* Reuse the original artwork as two crops in a horizontal logo lockup. */
+.brand { align-items:center; gap:.097em; font-size:clamp(130px,15vw,210px); line-height:1; }
+.brand-symbol,.brand-wordmark { display:block; flex:none; background-image:url('naitels-logo-white.png'); background-repeat:no-repeat; background-size:.688em .298em; }
+.brand-symbol { width:.231em; height:.120em; background-position:-.216em -.007em; }
+.brand-wordmark { width:.672em; height:.104em; background-position:-.008em -.185em; }
 .solutions-dropdown { position:relative; }
 #solutionsToggle { display:flex; align-items:center; gap:9px; min-height:44px; border:0; padding:8px 4px; color:#e5edf5; background:transparent; font-size:13px; }
 #solutionsToggle:hover,#solutionsToggle[aria-expanded="true"] { color:#8ed4ff; }
@@ -121,8 +126,8 @@ body:has(dialog[open]) .logo-carousel-list { animation-play-state:paused; }
   .tag { display:none; }
 }
 @media(max-width:620px) {
-  :root { --header-height:104px; --footer-height:calc(98px + env(safe-area-inset-bottom,0px)); --copy-gutter:22px; }
-  .header { grid-template:58px 46px / minmax(0,1fr) auto auto; padding-inline:14px; }
+  :root { --header-height:88px; --footer-height:calc(98px + env(safe-area-inset-bottom,0px)); --copy-gutter:22px; }
+  .header { grid-template:44px 44px / minmax(0,1fr) auto auto; padding-inline:14px; }
   .nav { gap:0; width:100%; align-items:center; }
   #solutionsToggle { min-height:44px; padding-inline:0; }
   #solutionsList { left:0; right:auto; top:100%; }
@@ -130,7 +135,7 @@ body:has(dialog[open]) .logo-carousel-list { animation-play-state:paused; }
   .header .contact { min-height:44px; font-size:11px; }
   .language button { min-width:28px; min-height:44px; }
   .language { gap:0; }
-  .brand img { width:104px; }
+  .brand { font-size:140px; }
   .copy :is(h1,h2) { font-size:clamp(28px,7.8vw,42px); line-height:1.14; }
   .copy .lead { font-size:16px; }
   .eyebrow { font-size:10px; letter-spacing:.1em; }
@@ -161,7 +166,7 @@ body:has(dialog[open]) .logo-carousel-list { animation-play-state:paused; }
   .keyboard-open .slide-content { align-items:start; }
 }
 @media(max-height:500px) and (min-width:621px) {
-  :root { --header-height:60px; --footer-height:98px; }
+  :root { --header-height:56px; --footer-height:98px; }
   .footer-ui { grid-template-rows:28px 30px 40px; }
   .footer-details { display:flex; align-items:center; justify-content:center; padding:0 76px; }
   .slide-content { align-items:start; }
