@@ -20,9 +20,11 @@ for(const path of [...paths].filter(path=>path.startsWith('/assets/')))await acc
 assert.ok(!/Versi[oó]n [AB]|\.\.\//.test(activeHTML),'No sibling dependencies');
 const footer=activeHTML.match(/<footer[\s\S]*?<\/footer>/)[0];
 assert.ok(!/navigation-row|pager|slidePosition|id="(?:prev|next)"/.test(footer));
-assert.ok(footer.includes('tel:+528001886248') && footer.includes('mailto:ventas@naitel.com'));
-assert.ok(footer.includes('cookie-settings-open'));
-assert.ok(footer.includes('data-privacy-notice')&&footer.includes('logo-carousel'));
+assert.ok(!/tel:|mailto:|cookie-settings-open|data-privacy-notice/.test(footer));
+assert.ok(footer.includes('logo-carousel'));
+const contactSection=activeHTML.match(/<section[^>]*id="contacto"[\s\S]*?<\/section>/)[0];
+assert.ok(contactSection.includes('tel:+528001886248') && contactSection.includes('mailto:ventas@naitel.com'));
+assert.ok(activeHTML.match(/<aside[^>]*id="cookieBanner"[\s\S]*?<\/aside>/)[0].includes('data-privacy-notice'));
 assert.ok(!/pagerButtons|pointerInChrome|data-go|slidePosition/.test(activeHTML));
 assert.ok(activeHTML.indexOf('id="openAssistant"')>activeHTML.indexOf('</main>'));
 assert.ok(!/NAITELSSS|aleon\.external@naitel\.com/.test(html));
@@ -33,8 +35,8 @@ for(const language of ['es','en']){
   const nodes=new Map();
   const node=()=>({dataset:{},setAttribute(){},replaceChildren(...children){this.children=children}});
   const document={querySelector:selector=>{if(!nodes.has(selector))nodes.set(selector,node());return nodes.get(selector)},createElement:node};
-  vm.runInNewContext(navigation+';updateNavigation();',{lang:language,current:0,contactIndex:9,document,slides:Array.from({length:10},node)});
-  assert.deepEqual(nodes.get('#solutionsList').children.map(button=>button.dataset.targetSlide),[0,1,2,3,4,5,6,7,8]);
+  vm.runInNewContext(navigation+';updateNavigation();',{lang:language,current:0,contactIndex:11,document,slides:Array.from({length:9},node)});
+  assert.deepEqual(nodes.get('#solutionsList').children.map(button=>button.dataset.targetSlide),[0,1,2,3,4,5]);
 }
 const dragHandlers={},windowHandlers={};
 let chatOpened=0,captured=false;
@@ -54,7 +56,7 @@ assert.equal(dragButton.style.left,'652px');assert.equal(dragButton.style.top,'8
 dragHandlers.pointerdown(pointer(660,12));dragHandlers.pointerup(pointer(660,12));dragHandlers.click(click(1));assert.equal(chatOpened,2,'Click after dragging opens chat');
 dragWindow.innerWidth=390;windowHandlers.resize();assert.equal(dragButton.style.left,'242px','Keep moved button inside resized viewport');
 dragHandlers.pointerdown(pointer(250,20));dragHandlers.pointermove(pointer(100,100));dragHandlers.pointercancel(pointer(100,100));dragHandlers.click(click(0));assert.equal(chatOpened,3,'Keyboard activation remains available');
-console.log('PASS: nine menu slides in both languages; assistant drag bounds, click threshold, resize and keyboard activation.');
+console.log('PASS: overview and service navigation in both languages; contact details and initial privacy notice; assistant drag bounds, click threshold, resize and keyboard activation.');
 
 // Exercise C's actual autoplay functions with deterministic timers, including
 // reduced motion, manual navigation, assistant focus and the contact slide.
@@ -62,12 +64,12 @@ const playback=html.slice(html.indexOf('    function restartAutoplay(){'),html.i
 const context=vm.createContext({});
 vm.runInContext(`
   let current=0,slideTimer,scheduled=null;
-  const slideDuration=11000,contactIndex=9,mapIndex=7;
+  const slideDuration=11000,contactIndex=8,mapIndex=6;
   const reducedMotion={matches:false},assistantDialog={open:false};
   const document={hidden:false,activeElement:null,querySelector:()=>({hidden:true})};
   const partnersMap={play(){},isReady:()=>true};
   const hero={dataset:{},toggleAttribute(){}};
-  const slides=Array.from({length:10},()=>({dataset:{},classList:{toggle(){}},setAttribute(){},contains:element=>element==='field'}));
+  const slides=Array.from({length:9},()=>({dataset:{},classList:{toggle(){}},setAttribute(){},contains:element=>element==='field'}));
   const syncVideos=()=>{},updateNavigation=()=>{},animateTitle=()=>{};
   const clearTimeout=()=>{scheduled=null},setTimeout=(fn,delay)=>{scheduled={fn,delay};return 1};
   ${playback}
@@ -80,7 +82,7 @@ vm.runInContext(`
   globalThis.reduce=()=>{reducedMotion.matches=true;restartAutoplay()};
   globalThis.assistant=()=>{assistantDialog.open=true;restartAutoplay()};
   globalThis.focus=()=>{document.activeElement='field';restartAutoplay()};
-  globalThis.contact=()=>go(9);
+  globalThis.contact=()=>go(8);
 `,context);
 assert.equal(context.state().scheduled,true);context.advance();
 assert.equal(context.state().current,1);
@@ -93,7 +95,7 @@ vm.runInContext('assistantDialog.open=false',context);context.resume();context.c
 vm.runInContext('go(0)',context);context.reduce();assert.equal(context.state().scheduled,false);
 
 // In reduced motion, retain every original logo and avoid animated duplicates.
-function element(){return {children:[],style:{},dataset:{},classList:{static:false,add(name){if(name==='is-static')this.static=true},remove(){},toggle(){}},append(child){this.children.push(child)},replaceChildren(...children){this.children=children},setAttribute(){},addEventListener(){},get scrollWidth(){return this.children.length*100}}}
+function element(){return {querySelector(){return element()},children:[],style:{},dataset:{},classList:{static:false,add(name){if(name==='is-static')this.static=true},remove(){},toggle(){}},append(child){this.children.push(child)},replaceChildren(...children){this.children=children},setAttribute(){},addEventListener(){},get scrollWidth(){return this.children.length*100}}}
 const strip=element(),logoList=element(),message=element();strip.clientWidth=500;
 const carouselContext=vm.createContext({document:{body:element(),addEventListener(){},querySelector:selector=>selector==='.logo-carousel'?strip:selector==='#carouselLogos'?logoList:message,createElement:element},clearTimeout,matchMedia:()=>({matches:true,addEventListener(){}}),window:{addEventListener(){}},getPartnerCatalog:async()=>['One','Two','Three'].map(name=>({name,logo:name+'.svg',height:24})),encodeURIComponent});
 vm.runInContext((await readFile(new URL('./assets/logo-carousel.js',import.meta.url),'utf8'))+';globalThis.carousel=logoCarousel;',carouselContext);

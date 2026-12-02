@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#061322" />
-  <meta name="description" content="NAITEL | Conectividad, infraestructura de misión crítica, ciberseguridad OT y segmentación." />
+  <meta name="description" content="NAITEL | Infraestructura, conectividad, seguridad, energía e ingeniería para operaciones críticas." />
   <script src="assets/consent.js"></script>
   <title>NAITEL | Mission-Critical Technology</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
@@ -13,8 +13,25 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/landing.css?v=c1">
   <link rel="stylesheet" href="assets/version-c.css">
+  <link rel="stylesheet" href="assets/building.css">
+  <link rel="stylesheet" href="assets/startup.css">
+  <script src="assets/startup.js"></script>
+  <script src="assets/building-exploded.js" defer></script>
 </head>
 <body>
+  <a class="skip-content" id="skipContent" href="#inicio">Saltar al contenido</a>
+  <section class="startup-intro" id="startupIntro" aria-label="Presentación de NAITEL" hidden>
+    <svg class="startup-wave-edge" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="startupWaveColor"><stop stop-color="#5ce5ee"/><stop offset=".52" stop-color="#8faaff"/><stop offset="1" stop-color="#b898f1"/></linearGradient></defs><path class="startup-wave-glow" vector-effect="non-scaling-stroke"/><path class="startup-wave-front" vector-effect="non-scaling-stroke"/><path class="startup-wave-echo" vector-effect="non-scaling-stroke"/><path class="startup-wave-echo startup-wave-echo-faint" vector-effect="non-scaling-stroke"/></svg>
+    <div class="startup-wires startup-wires-left" aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none"><g class="startup-wire-tracks"><path d="M-20 10C190 10 320 90 587 90"/><path d="M-20 90H587"/><path d="M-20 170C190 170 320 90 587 90"/></g><path class="startup-wire-halo" d="M-20 90H587"/><g class="startup-wire-pulses"><path pathLength="1000" d="M-20 10C190 10 320 90 587 90"/><path pathLength="1000" d="M-20 90H587"/><path class="startup-wire-amber" pathLength="1000" d="M-20 170C190 170 320 90 587 90"/></g><g class="startup-connector"><rect x="582" y="78" width="17" height="24" rx="2"/><path d="M584 84h13m-13 6h13m-13 6h13M597 79v22"/></g></svg>
+    </div>
+    <div class="startup-brand" role="img" aria-label="NAITEL"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span></div>
+    <div class="startup-wires startup-wires-right" aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none"><g class="startup-wire-tracks"><path d="M-20 10C190 10 320 90 587 90"/><path d="M-20 90H587"/><path d="M-20 170C190 170 320 90 587 90"/></g><path class="startup-wire-halo" d="M-20 90H587"/><g class="startup-wire-pulses"><path pathLength="1000" d="M-20 10C190 10 320 90 587 90"/><path pathLength="1000" d="M-20 90H587"/><path class="startup-wire-amber" pathLength="1000" d="M-20 170C190 170 320 90 587 90"/></g><g class="startup-connector"><rect x="582" y="78" width="17" height="24" rx="2"/><path d="M584 84h13m-13 6h13m-13 6h13M597 79v22"/></g></svg>
+    </div>
+    <p class="startup-tagline"><span aria-hidden="true"></span><span data-i18n="introTag">REDES · FIBRA ÓPTICA · INFRAESTRUCTURA</span></p>
+    <button type="button" class="startup-skip" id="startupSkip" data-i18n="introSkip">Omitir intro</button>
+  </section>
   <main class="hero" id="inicio" aria-label="NAITEL hero carousel">
     <header class="header">
       <a class="brand" href="#inicio" data-target-slide="0" aria-label="NAITEL home"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span></a>
@@ -33,7 +50,7 @@
         <p class="eyebrow" data-i18n="oneEyebrow">Infraestructura inteligente</p>
         <h1 data-i18n="oneTitle">Conectividad y soluciones escalables para infraestructura y misión crítica.</h1>
         <div class="accent"></div><p class="lead" data-i18n="oneLead">Integramos tecnologías que conectan, fortalecen y mantienen operando tu negocio.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant" data-i18n-cta="true"><span data-i18n="explore">Explorar soluciones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="connectivity"><span data-i18n="explore">Consultar sobre conectividad</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag1">Conectividad · Infraestructura · Continuidad</div>
     </section>
     <section class="slide" data-slide="1" aria-roledescription="slide" aria-label="Ciberseguridad industrial" aria-hidden="true" inert>
@@ -41,7 +58,7 @@
         <p class="eyebrow" data-i18n="twoEyebrow">Seguridad para entornos industriales</p>
         <h2 data-i18n="twoTitle">OT / Ciberseguridad y segmentación.</h2>
         <div class="accent"></div><p class="lead" data-i18n="twoLead">Protegemos la continuidad de tus operaciones.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant"><span data-i18n="explore2">Conoce nuestras soluciones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="ot"><span data-i18n="explore2">Conoce nuestras soluciones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag2">OT Security · Segmentation · Industrial Networks</div>
     </section>
     <section class="slide" data-slide="2" aria-roledescription="slide" aria-label="Protección inteligente de activos" aria-hidden="true" inert>
@@ -50,7 +67,7 @@
         <p class="eyebrow" data-i18n="threeEyebrow">Analítica de seguridad avanzada</p>
         <h2 data-i18n="threeTitle">Protección inteligente de activos impulsada por IA.</h2>
         <div class="accent"></div><p class="lead" data-i18n="threeLead">Transformamos la seguridad física en analítica predictiva para blindar tu infraestructura operativa.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant"><span data-i18n="explore3">Descubre la analítica inteligente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="security"><span data-i18n="explore3">Descubre la analítica inteligente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag3">Asset Protection · AI Analytics · Predictive Security</div>
     </section>
     <section class="slide" data-slide="3" aria-roledescription="slide" aria-label="Continuidad de energía" aria-hidden="true" inert>
@@ -59,7 +76,7 @@
         <p class="eyebrow" data-i18n="fourEyebrow">Energía crítica y continuidad operativa</p>
         <h2 data-i18n="fourTitle">Continuidad energética empresarial e industrial y sistemas de potencia crítica.</h2>
         <div class="accent"></div><p class="lead" data-i18n="fourLead">Sistemas robustos de UPS y plantas de emergencia diseñados para garantizar la continuidad del negocio.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant"><span data-i18n="explore4">Conoce nuestras soluciones de energía</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="energy"><span data-i18n="explore4">Conoce nuestras soluciones de energía</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag4">Critical Power · UPS Systems · Backup Generation</div>
     </section>
     <section class="slide" data-slide="4" aria-roledescription="slide" aria-label="Infraestructura de centros de datos" aria-hidden="true" inert>
@@ -68,30 +85,19 @@
         <p class="eyebrow" data-i18n="fiveEyebrow">Infraestructura de misión crítica</p>
         <h2 data-i18n="fiveTitle">Infraestructura esencial para centros de datos.</h2>
         <div class="accent"></div><p class="lead" data-i18n-html="fiveLead">Diseñamos y construimos sistemas <strong>seguros, escalables y eficientes</strong> que garantizan la <strong>continuidad operativa</strong> y potencian la <strong>inteligencia de negocios</strong>.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant"><span data-i18n="explore5">Explorar infraestructura de data center</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="datacenter"><span data-i18n="explore5">Explorar infraestructura de data center</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag5">Data Center · Resilience · Business Intelligence</div>
     </section>
-    <section class="slide" data-slide="5" aria-roledescription="slide" aria-label="Gestión integral de proyectos" aria-hidden="true" inert>
-      <video class="media" muted loop playsinline preload="none" aria-hidden="true" poster="assets/engineering-projects.webp"><source src="assets/engineering-projects.webm" type="video/webm"></video>
+    <section class="slide engineering-building-slide" data-slide="5" data-duration="9000" aria-roledescription="slide" aria-label="Gestión integral de proyectos" aria-hidden="true" inert>
+      <div class="engineering-building-scene" aria-hidden="true"><img class="media engineering-building-media" src="assets/engineering-industrial-v4.webp" alt="" decoding="async" loading="lazy"></div>
       <div class="shade"></div><div class="slide-content"><div class="copy">
         <p class="eyebrow" data-i18n="sixEyebrow">Ingeniería y ejecución integral</p>
         <h2 data-i18n="sixTitle">Ingeniería sin complicaciones.</h2>
         <div class="accent"></div><p class="lead" data-i18n="sixLead">Nos encargamos de todo el ciclo de vida del proyecto —desde la ingeniería conceptual y el suministro hasta la implementación técnica—.</p>
-        <a class="cta" href="#siteAssistant" aria-haspopup="dialog" aria-controls="siteAssistant"><span data-i18n="explore6">Conoce nuestra gestión de proyectos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="cta" href="#contacto" data-service="engineering"><span data-i18n="explore6">Conoce nuestra gestión de proyectos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div></div><div class="tag" data-i18n="tag6">Ingeniería · Suministro · Implementación</div>
     </section>
-    <section class="slide growth-slide" data-slide="6" aria-roledescription="slide" aria-labelledby="growthTitle" aria-hidden="true" inert>
-      <video class="media" muted loop playsinline preload="none" aria-hidden="true" poster="assets/growth-strategy-v24.webp">
-        <source src="assets/growth-strategy-v24.webm" type="video/webm">
-      </video>
-      <div class="shade"></div><div class="slide-content"><div class="copy">
-        <p class="eyebrow" data-i18n="growthEyebrow">Estrategia y transformación</p>
-        <h2 id="growthTitle" data-i18n="growthTitle">Acelera tu crecimiento.</h2>
-        <div class="accent"></div><p class="lead" data-i18n="growthLead">Delega la complejidad operativa; acelera tu visión estratégica.</p>
-        <a class="cta" href="#contacto"><span data-i18n="growthCta">Conversemos de tu próximo proyecto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-      </div></div><div class="tag" data-i18n="growthTag">Crecimiento estratégico · Ingeniería · Excelencia operativa</div>
-    </section>
-    <section class="slide partner-map-slide" data-slide="7" data-duration="18000" id="partnerMap" aria-roledescription="slide" aria-labelledby="partnerMapHeading" aria-hidden="true" inert>
+    <section class="slide partner-map-slide" data-slide="6" data-duration="18000" id="partnerMap" aria-roledescription="slide" aria-labelledby="partnerMapHeading" aria-hidden="true" inert>
       <div class="partner-map-stage">
         <video src="assets/partners-map-v30.webm" preload="auto" muted playsinline aria-hidden="true" poster="assets/partners-map-v30.webp"></video>
         <div class="partner-map-layer"></div>
@@ -108,16 +114,16 @@
         <button type="button" data-map-step="1" aria-label="Next group of brands">›</button>
       </div>
     </section>
-    <section class="slide" data-slide="8" aria-roledescription="slide" aria-label="Atención personalizada" aria-hidden="true" inert>
+    <section class="slide" data-slide="7" aria-roledescription="slide" aria-label="Atención personalizada" aria-hidden="true" inert>
       <video class="media" muted loop playsinline preload="none" aria-hidden="true" poster="assets/contact-meeting.webp"><source src="assets/contact-meeting.webm" type="video/webm"></video>
       <div class="shade"></div><div class="slide-content"><div class="copy">
         <p class="eyebrow" data-i18n="sevenEyebrow">Conversemos</p>
-        <h2 data-i18n="sevenTitle">Su próximo proyecto comienza con una conversación.</h2>
-        <div class="accent"></div><p class="lead" data-i18n="sevenLead">Conectamos sus necesidades con especialistas en infraestructura, continuidad y tecnología.</p>
+        <h2 data-i18n="sevenTitle">Tu próximo proyecto empieza aquí</h2>
+        <div class="accent"></div><p class="lead" data-i18n="sevenLead">De la estrategia a la implementación, un especialista te ayuda a definir el alcance y el siguiente paso.</p>
         <a class="cta" href="#contacto"><span data-i18n="sevenCTA">Solicitar diagnóstico sin costo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-      </div></div><div class="tag" data-i18n="tag7">NAITEL · Soluciones a medida · Atención especializada</div>
+      </div></div><div class="tag" data-i18n="tag7">Estrategia · Ingeniería · Implementación</div>
     </section>
-    <section class="slide contact-slide" data-slide="9" id="contacto" aria-roledescription="slide" aria-label="Enviar solicitud" aria-hidden="true" inert>
+    <section class="slide contact-slide" data-slide="8" id="contacto" aria-roledescription="slide" aria-label="Enviar solicitud" aria-hidden="true" inert>
       <video class="media" muted loop playsinline preload="none" aria-hidden="true" poster="assets/contact-v14.webp"><source src="assets/contact-v14.webm" type="video/webm"></video>
       <div class="shade"></div>
       <div class="slide-content"><div class="contact-layout">
@@ -195,7 +201,7 @@
       </div></div>
     </section>
     <!-- Diapositiva 11 archivada. Las marcas se muestran en el mapa de la 08.
-    <section class="slide partners-slide" data-slide="10" id="partners" aria-roledescription="slide" aria-labelledby="partnersHeading" aria-hidden="true" inert>
+    <section class="slide partners-slide" data-slide="9" id="partners" aria-roledescription="slide" aria-labelledby="partnersHeading" aria-hidden="true" inert>
       <div class="slide-content">
         <div class="partners-layout">
           <div class="partners-heading">
@@ -222,9 +228,8 @@
     -->
     <button type="button" class="slide-side-arrow slide-side-previous" data-slide-step="-1" aria-label="Diapositiva anterior"><span aria-hidden="true">&lt;</span></button>
     <button type="button" class="slide-side-arrow slide-side-next" data-slide-step="1" aria-label="Diapositiva siguiente"><span aria-hidden="true">&gt;</span></button>
+    <p class="sr-only" id="slideAnnouncement" role="status" aria-atomic="true"></p>
     <footer class="footer-ui">
-      <div class="footer-contact"><a href="tel:+528001886248">800 188 6248</a><span aria-hidden="true">·</span><a href="mailto:ventas@naitel.com">ventas@naitel.com</a></div>
-      <div class="footer-details"><a class="footer-privacy" href="privacidad.html" data-privacy-notice data-i18n="privacyLink" aria-haspopup="dialog" aria-controls="privacyDialog">Aviso de privacidad</a><button type="button" class="footer-privacy cookie-settings-open" data-i18n="cookieSettings">Configurar cookies</button></div>
       <section class="logo-carousel" aria-label="Marcas aliadas"><div class="logo-carousel-content"><ul class="logo-carousel-list" id="carouselLogos" role="list"></ul><p id="logoCarouselMessage" role="status" hidden></p></div></section>
     </footer>
   </main>
@@ -281,7 +286,7 @@
     <div class="cookie-info">
       <strong data-i18n="cookieBannerTitle">Su privacidad importa</strong>
       <p data-i18n="cookieBannerText">Utilizamos almacenamiento esencial para recordar sus preferencias. Puede aceptar o rechazar las cookies opcionales. Consulte nuestro aviso de cookies.</p>
-      <a href="cookies.html" target="_blank" rel="noopener" data-i18n="cookieBannerLink">Leer el aviso de cookies</a>
+      <a href="privacidad.html" data-privacy-notice data-i18n="privacyLink" aria-haspopup="dialog" aria-controls="privacyDialog">Aviso de privacidad</a> · <a href="cookies.html" target="_blank" rel="noopener" data-i18n="cookieBannerLink">Leer el aviso de cookies</a>
     </div>
     <div class="cookie-actions">
       <button type="button" class="cookie-secondary cookie-settings-open" data-i18n="cookieSettings">Configurar cookies</button>
@@ -463,7 +468,7 @@
       growthEyebrow:'Estrategia y transformación',growthTitle:'Acelera tu crecimiento.',
       growthLead:'Delega la complejidad operativa; acelera tu visión estratégica.',
       growthCta:'Conversemos de tu próximo proyecto',growthTag:'Crecimiento estratégico · Ingeniería · Excelencia operativa',
-      sevenTitle:'Tu próximo proyecto empieza aquí',sevenLead:'Un especialista te ayudará a definir el alcance.',
+      sevenTitle:'Tu próximo proyecto empieza aquí',sevenLead:'De la estrategia a la implementación, un especialista te ayuda a definir el alcance y el siguiente paso.',tag7:'Estrategia · Ingeniería · Implementación',explore:'Consultar sobre conectividad',
       eightEyebrow:'Contacto',eightTitle:'Hablemos de tu proyecto',
       eightLead:'Solicita un diagnóstico técnico sin costo.',eightFormTitle:'Cuéntanos qué necesitas',
       explore2:'Ver soluciones OT',explore3:'Consultar sobre analítica',explore4:'Consultar sobre energía',
@@ -482,7 +487,7 @@
       growthEyebrow:'Strategy & transformation',growthTitle:'Accelerate Your Growth.',
       growthLead:'Delegate operational complexity; accelerate your strategic vision.',
       growthCta:'Let’s discuss your next project',growthTag:'Strategic Growth · Engineering · Operational Excellence',
-      sevenTitle:'Your next project starts here',sevenLead:'A specialist will help you define the scope.',
+      sevenTitle:'Your next project starts here',sevenLead:'From strategy through implementation, a specialist helps you define the scope and the next step.',tag7:'Strategy · Engineering · Implementation',explore:'Discuss connectivity',
       eightEyebrow:'Contact',eightTitle:'Let’s talk about your project',
       eightLead:'Request a complimentary technical assessment.',eightFormTitle:'Tell us what you need',
       explore2:'Explore OT solutions',explore3:'Ask about analytics',explore4:'Ask about critical power',
@@ -492,6 +497,8 @@
       mapCta:'Chat with our AI assistant',mapUnavailable:'The brands are currently unavailable.',mapLabel:'Partner origins',
     });
     let lang='en';
+    Object.assign(i18n.es,{introTag:'REDES · FIBRA ÓPTICA · INFRAESTRUCTURA',introSkip:'Omitir intro'});
+    Object.assign(i18n.en,{introTag:'NETWORKS · FIBER OPTICS · INFRASTRUCTURE',introSkip:'Skip intro'});
     const slideDuration=11000;
     const typedTitles=new Set();
     const slides=[...document.querySelectorAll('.slide')];
@@ -527,7 +534,7 @@
     const assistantDialog=document.querySelector('#siteAssistant');
 
     function syncVideos(){
-      const canPlay=!reducedMotion.matches && !document.hidden && !assistantDialog.open;
+      const canPlay=!reducedMotion.matches && !document.hidden && !document.querySelector('dialog[open]') && !document.documentElement.classList.contains('has-startup-intro');
       videos.forEach((video,index)=>{
         if(!video || index===mapIndex) return;
         if(index===current){
@@ -541,8 +548,8 @@
     function restartAutoplay(){
       clearTimeout(slideTimer);
       const isMap=current===mapIndex;
-      const canAdvance=current!==contactIndex && !reducedMotion.matches &&
-        !document.hidden && !assistantDialog.open && document.querySelector('#solutionsList').hidden && !slides[current].contains(document.activeElement) && (!isMap || partnersMap.isReady());
+      const canAdvance=hero.dataset.keyboardFocus!=='true' && current!==contactIndex && !reducedMotion.matches &&
+        !document.hidden && !assistantDialog.open && !document.querySelector('dialog[open]')?.open && !document.documentElement?.classList.contains('has-startup-intro') && document.querySelector('#solutionsList').hidden && !slides[current].contains(document.activeElement) && (!isMap || partnersMap.isReady());
       hero.dataset.autoplayState=canAdvance?'running':'paused';
       const duration=Number(slides[current].dataset.duration) || slideDuration;
       partnersMap.play(isMap && canAdvance,duration);
@@ -568,7 +575,7 @@
     function openContact(service){
       if(service) contactReason.value=service;
       go(contactIndex);
-      document.querySelector('#contactName').focus();
+      document.querySelector('#contactName').focus({preventScroll:true});
     }
 
     function initCarousel(){
@@ -586,6 +593,7 @@
         restartAutoplay();
       }
       document.addEventListener('visibilitychange',updatePlayback);
+      document.addEventListener('naitel:intro-complete',updatePlayback);
       reducedMotion.addEventListener('change',()=>{updateNavigation();updatePlayback()});
       assistantDialog.addEventListener('close',updatePlayback);
       slides.forEach(slide=>{
@@ -612,11 +620,12 @@
 
     function updateNavigation(){
       const spanish=lang==='es';
-      const names=spanish?['Conectividad','Ciberseguridad OT','Protección de activos','Continuidad energética','Centros de datos','Ingeniería de proyectos','Crecimiento estratégico','Marcas y conexiones','Atención personalizada','Contacto']:['Connectivity','OT cybersecurity','Asset protection','Energy continuity','Data centers','Project engineering','Strategic growth','Brands and connections','Personalized attention','Contact'];
+      const names=spanish?['Conectividad','Ciberseguridad OT','Protección de activos','Continuidad energética','Centros de datos','Ingeniería de proyectos','Marcas y conexiones','Atención personalizada','Contacto','Marcas aliadas']:['Connectivity','OT cybersecurity','Asset protection','Energy continuity','Data centers','Project engineering','Brands and connections','Personalized attention','Contact','Technology partners'];
       const list=document.querySelector('#solutionsList');
       document.querySelector('.slide-side-previous').setAttribute('aria-label',spanish?'Diapositiva anterior':'Previous slide');
       document.querySelector('.slide-side-next').setAttribute('aria-label',spanish?'Diapositiva siguiente':'Next slide');
-      list.replaceChildren(...names.flatMap((name,index)=>{if(index===contactIndex)return [];const button=document.createElement('button');button.type='button';button.textContent=name;button.dataset.targetSlide=index;if(index===current)button.setAttribute('aria-current','true');return button}));
+      const solutionSlides=[0,1,2,3,4,5];
+      list.replaceChildren(...solutionSlides.map(index=>{const button=document.createElement('button');button.type='button';button.textContent=names[index];button.dataset.targetSlide=index;if(index===current)button.setAttribute('aria-current','true');return button}));
       list.setAttribute('aria-label',spanish?'Servicios':'Services');
       slides.forEach((slide,index)=>slide.setAttribute('aria-label',names[index]));
       document.querySelector('.hero').setAttribute('aria-label',spanish?'Soluciones NAITEL':'NAITEL solutions');
@@ -629,7 +638,7 @@
       const title=slides[current].querySelector('.copy > :is(h1,h2), #partnerMapHeading');
       if(!title)return;
       const key=lang+':'+current;
-      if(typedTitles.has(key)||reducedMotion.matches){title.classList.remove('is-typing');return}
+      if(current===0||typedTitles.has(key)||reducedMotion.matches){title.classList.remove('is-typing');return}
       typedTitles.add(key);
       const text=title.textContent;title.setAttribute('aria-label',text);
       const run=document.createElement('span');run.setAttribute('aria-hidden','true');
@@ -679,6 +688,7 @@
       const translations=i18n[lang];
       sendButton.disabled=contactSending || !privacyConsent.checked;
       sendButton.classList.toggle('is-sending',contactSending);
+      contactForm.setAttribute('aria-busy',String(contactSending));
       sendLabel.textContent=translations[contactSending ? 'contactSending' : 'sendBtn'];
       contactStatus.dataset.state=contactStatusKey;
       contactStatusTitle.textContent=contactStatusKey==='contactSent' ? translations.contactSentTitle : '';
@@ -802,7 +812,6 @@
         '¿Cómo elijo un sistema UPS y respaldo de energía para mi operación?',
         '¿Qué necesito para diseñar o modernizar mi centro de datos?',
         '¿Cómo gestionan un proyecto desde la ingeniería hasta la implementación?',
-        '¿Cómo pueden ayudarme a modernizar la tecnología de mi empresa?',
         '¿Con qué marcas trabajan y cómo eligen la tecnología para cada proyecto?',
         '¿Cómo puedo solicitar un diagnóstico técnico sin costo?',
         '¿Qué información necesitan para evaluar mi proyecto?'
@@ -814,13 +823,12 @@
         'How do I choose a UPS and backup power system for my operation?',
         'What do I need to design or modernize my data center?',
         'How do you manage a project from engineering through implementation?',
-        'How can you help modernize my company’s technology?',
         'Which brands do you work with, and how do you choose technology for each project?',
         'How can I request a free technical assessment?',
         'What information do you need to assess my project?'
       ]
     };
-    const assistantServices=[...serviceBySlide,'support','software'];
+    const assistantServices=[...serviceBySlide.filter(Boolean),'software','support'];
     const assistantHistoryKey='naitels-chat-history-v1';
     const assistantHistoryLimit=30;
     const serviceKeywords={
@@ -1059,7 +1067,7 @@
       }
       if(topic==='contact' || topic==='overview'){
         const source=topic==='contact' ? slides[contactIndex] : slides[0];
-        const heading=topic==='overview' ? assistantPageText(source.querySelector('h3'),translations)+' ' : '';
+        const heading='';
         paragraphs.push(heading+assistantPageText(source.querySelector('.lead'),translations));
       }
       for(const service of services){
@@ -1398,5 +1406,6 @@
     initCarousel();
     logoCarousel.load();
   </script>
+  <script src="assets/ui-accessibility.js"></script>
 </body>
 </html>

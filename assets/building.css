@@ -1,0 +1,47 @@
+/* Photographic exploded view: the campus stays still while floors separate. */
+.engineering-building-scene { position:absolute; inset:0; overflow:hidden; background:#07182c; }
+.engineering-building-media { object-position:67% center; }
+.engineering-exploded-media { display:block; position:absolute; inset:0; width:100%; height:100%; }
+.exploded-storey { transform:translateY(0); }
+.engineering-building-slide.active .exploded-storey { animation:building-separate var(--building-cycle,9s) cubic-bezier(.65,0,.3,1) both; }
+.engineering-building-slide .copy { max-width:min(37vw,500px); }
+.engineering-building-slide .copy h2 { font-size:clamp(32px,3.6vw,56px); }
+.engineering-building-slide .lead { max-width:34ch; }
+@keyframes building-separate {
+  0%,10% { transform:translateY(0); }
+  46% { transform:translateY(var(--separation)); }
+  65% { transform:translateY(var(--separation)); animation-timing-function:cubic-bezier(.22,.8,.2,1); }
+  77%,100% { transform:translateY(0); }
+}
+@media(max-width:620px) {
+  .engineering-building-slide .copy { max-width:100%; }
+  .engineering-building-slide .shade { background:linear-gradient(90deg,#030e1deb,#04132880 65%,#04122333),linear-gradient(0deg,#020a16b3,transparent 60%); }
+}
+@media(max-width:620px) and (orientation:portrait) {
+  .engineering-building-slide { background:radial-gradient(ellipse at 75% 70%,#1a394d,#061322 75%); }
+  .engineering-building-scene { inset:46% 0 62px; background:transparent; mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent); }
+  .engineering-building-slide .slide-content { align-items:flex-start; padding-top:26px; pointer-events:none; }
+  .engineering-building-slide .copy { pointer-events:auto; }
+  .engineering-building-slide .copy h2 { font-size:clamp(28px,7.3vw,36px); max-width:19ch; }
+  .engineering-building-slide .lead { font-size:14px; line-height:1.5; margin-block:12px 18px; }
+  .engineering-building-slide .eyebrow { font-size:9px; letter-spacing:.08em; }
+  .engineering-building-slide .accent { margin-block:14px; }
+  .engineering-building-slide .shade { background:linear-gradient(180deg,#061322 25%,#06132233 52%,transparent 66%); }
+  .engineering-building-slide .tag { display:none; }
+}
+@media(max-width:620px) and (max-height:600px) {
+  .engineering-building-slide .copy h2 { font-size:28px; }
+  .engineering-building-slide .lead { font-size:13px; line-height:1.4; }
+  .engineering-building-slide .tag { display:none; }
+}
+@media(max-width:620px) and (max-height:600px) and (orientation:portrait) {
+  .engineering-building-scene { inset:60% 0 50px; }
+  .engineering-building-slide .slide-content { padding-top:12px; }
+  .engineering-building-slide .copy h2 { font-size:26px; }
+  .engineering-building-slide .eyebrow { font-size:8px; margin-bottom:10px; }
+  .engineering-building-slide .accent { margin-block:10px; }
+  .engineering-building-slide .lead { margin-block:10px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .engineering-building-slide.active .exploded-storey { animation:none; transform:none; }
+}

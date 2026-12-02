@@ -26,12 +26,16 @@ const logoCarousel = (() => {
   let resizeTimer;
   let activeTrigger = null;
   let closeTimer;
+  let pinned = false;
   const preview = document.createElement('section');
   preview.id = 'brandCertifications';
   preview.className = 'brand-certifications';
   preview.hidden = true;
   preview.setAttribute('role', 'region');
-  preview.innerHTML = `<header><span class="certification-eyebrow"></span><strong></strong></header><div class="certification-cards"><div class="certification-card"><div class="certification-credential"><span class="certification-emblem" aria-hidden="true"><svg class="certification-diploma" viewBox="0 0 52 40" fill="none"><rect x="2" y="2" width="46" height="32" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.4"/><path d="M7 11V7h4M39 7h4v4M7 25v4h4M39 29h4v-4" stroke="currentColor" stroke-opacity=".45" stroke-linecap="round"/><path d="M17 11h16M12 17h26M16 22h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m12 28 2-2 2 2 3-3" stroke="currentColor" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="certification-seal" aria-hidden="true" viewBox="0 0 36 42" fill="none"><path d="m9 25-3 14 7-3 4 5 3-15M19 26l3 15 4-5 7 3-5-15" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-linejoin="round"/><path d="m18 2 4 3 5 .5 1.5 5 3 4-1.5 5 .2 5-4.5 2.5-3 4-4.7-1-4.7 1-3-4L5.8 25l.2-5-1.5-5 3-4 1.5-5 5-.5Z" fill="currentColor" fill-opacity=".13" stroke="currentColor"/><circle cx="18" cy="16" r="8" stroke="currentColor" stroke-opacity=".5"/><path d="m14 16 2.7 2.7 5.3-5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-certification></span></div></div></div>`;
+  preview.innerHTML = `<header class="certification-header"><div><span class="certification-eyebrow"></span><strong></strong></div><button type="button" class="certification-close" aria-label="Cerrar certificación"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header>
+    <div class="certification-art" aria-hidden="true"><div class="certification-logo"><img alt="" decoding="async"></div><div class="certification-emblem"><svg viewBox="0 0 88 104" fill="none"><path class="credential-ribbon" d="m24 65-8 34 15-7 11 9 4-34m18-2 8 34-15-7-11 9-4-34"/><path class="credential-shield" d="M44 5 76 17v27c0 22-17 34-32 41C29 78 12 66 12 44V17L44 5Z"/><path class="credential-outline" d="m44 13 24 9v22c0 16-11 26-24 33-13-7-24-17-24-33V22l24-9Z"/><path class="credential-check" d="m31 43 9 9 18-20"/><path class="credential-spark" d="M5 11v10m-5-5h10m68 47v10m-5-5h10"/></svg></div></div>
+    <p class="certification-title" data-certification></p><footer class="certification-footer"><span>NAITEL</span><span class="certification-flourish" aria-hidden="true"><i></i><i></i><i></i></span></footer>`;
+
   document.body.append(preview);
 
   function positionPreview() {
@@ -39,7 +43,10 @@ const logoCarousel = (() => {
     const rect = activeTrigger.getBoundingClientRect();
     const width = preview.getBoundingClientRect().width;
     preview.style.left = `${Math.max(12, Math.min(innerWidth - width - 12, rect.left + rect.width / 2 - width / 2))}px`;
-    preview.style.bottom = `${innerHeight - rect.top + 18}px`;
+    const height = preview.getBoundingClientRect().height;
+    preview.style.top = `${Math.max(12, Math.min(innerHeight - height - 12, rect.top - height - 18))}px`;
+    preview.style.transformOrigin = `${Math.max(16, Math.min(width - 16, rect.left + rect.width / 2 - parseFloat(preview.style.left)))}px 100%`;
+    preview.style.setProperty('--pointer-x', `${Math.max(24, Math.min(width - 24, rect.left + rect.width / 2 - parseFloat(preview.style.left)))}px`);
   }
 
   function closePreview() {
@@ -47,6 +54,7 @@ const logoCarousel = (() => {
     activeTrigger?.setAttribute('aria-expanded', 'false');
     activeTrigger?.removeAttribute('aria-describedby');
     activeTrigger = null;
+    pinned = false;
     preview.hidden = true;
     carousel.classList.remove('has-certification-preview');
   }
@@ -56,9 +64,13 @@ const logoCarousel = (() => {
     if (activeTrigger !== trigger) closePreview();
     activeTrigger = trigger;
     const spanish = language === 'es';
-    preview.querySelector('.certification-eyebrow').textContent = spanish ? 'Certificaciones' : 'Certifications';
+    preview.querySelector('.certification-eyebrow').textContent = spanish ? 'Alianza tecnológica' : 'Technology partnership';
     preview.querySelector('strong').textContent = trigger.dataset.brand;
-    preview.querySelector('[data-certification]').textContent = trigger.dataset.certification;
+    preview.querySelector('.certification-close').setAttribute('aria-label', spanish ? 'Cerrar certificación' : 'Close certification');
+    preview.querySelector('.certification-logo img').src = trigger.querySelector('img').src;
+    const credential = preview.querySelector('[data-certification]');
+    credential.textContent = trigger.dataset.certification.match(/(?:Certified Partner|Gold Partner|Advocate Partner|Gold Parner|Partner)$/)?.[0] || trigger.dataset.certification;
+    credential.setAttribute('aria-label', trigger.dataset.certification);
     preview.classList.toggle('is-gold', trigger.dataset.certification.includes('Gold'));
     preview.setAttribute('aria-label', `${spanish ? 'Certificaciones de' : 'Certifications for'} ${trigger.dataset.brand}`);
     trigger.setAttribute('aria-expanded', 'true');
@@ -68,12 +80,13 @@ const logoCarousel = (() => {
     positionPreview();
   }
 
-  const scheduleClose = () => { clearTimeout(closeTimer); closeTimer = setTimeout(closePreview, 180); };
+  const scheduleClose = () => { clearTimeout(closeTimer); if (!pinned) closeTimer = setTimeout(closePreview, 300); };
   list.addEventListener('pointerover', event => {
     const trigger = event.target.closest('.carousel-brand');
     if (trigger && event.pointerType !== 'touch') showPreview(trigger);
   });
   list.addEventListener('pointerout', event => {
+    if (event.pointerType === 'touch') return;
     if (!event.target.closest('.carousel-brand')?.contains(event.relatedTarget)) scheduleClose();
   });
   list.addEventListener('focusin', event => {
@@ -83,10 +96,38 @@ const logoCarousel = (() => {
   list.addEventListener('focusout', scheduleClose);
   list.addEventListener('click', event => {
     const trigger = event.target.closest('.carousel-brand');
-    if (trigger) showPreview(trigger);
+    if (trigger) {
+      if (activeTrigger === trigger && pinned) closePreview();
+      else { showPreview(trigger); pinned = true; }
+    }
+  });
+  preview.querySelector('.certification-close').addEventListener('click', () => {
+    activeTrigger?.focus({ preventScroll: true });
+    closePreview();
+  });
+  list.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && !event.shiftKey && activeTrigger === event.target) {
+      event.preventDefault();
+      clearTimeout(closeTimer);
+      preview.querySelector('.certification-close').focus();
+    }
+  });
+  preview.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { activeTrigger?.focus({ preventScroll: true }); closePreview(); }
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    const trigger = activeTrigger;
+    const buttons = [...list.querySelectorAll('.carousel-brand:not([tabindex="-1"])')];
+    const next = buttons[buttons.indexOf(trigger) + 1];
+    if (event.shiftKey) trigger?.focus({ preventScroll: true });
+    else { closePreview(); (next || document.querySelector('.logo-carousel-content')).focus({ preventScroll: true }); }
+  });
+  document.addEventListener('focusin', event => {
+    if (!preview.hidden && !preview.contains(event.target) && !activeTrigger?.contains(event.target)) closePreview();
   });
   preview.addEventListener('pointerenter', () => clearTimeout(closeTimer));
   preview.addEventListener('pointerleave', scheduleClose);
+  preview.addEventListener('focusin', () => clearTimeout(closeTimer));
   document.addEventListener('pointerdown', event => {
     if (!preview.contains(event.target) && !event.target.closest('.carousel-brand')) closePreview();
   });
@@ -162,8 +203,8 @@ const logoCarousel = (() => {
         const metrics=typeof carouselLogoMetrics==='undefined'?null:carouselLogoMetrics[logo];
         if(metrics){
           // Fit visible artwork within a compact box, preserving its proportions.
-          const targetHeight=15;
-          const scale=Math.min(targetHeight/metrics.visibleHeight,105/metrics.visibleWidth);
+          const targetHeight=13;
+          const scale=Math.min(targetHeight/metrics.visibleHeight,86/metrics.visibleWidth);
           const visibleHeight=metrics.visibleHeight*scale;
           const width=metrics.visibleWidth*scale;
           frame.style.width=`${width}px`;
