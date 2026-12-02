@@ -1,0 +1,6 @@
+Generator: built-in image_gen.imagegen, edit of engineering-building-v2.webp
+Background asset: assets/engineering-campus-v3.webp
+Building source: assets/engineering-building-v2.webp
+Animation: assets/building-exploded.js and assets/building.css
+
+Edit this photograph into an EMPTY BACKGROUND PLATE for compositing. Remove the entire large foreground office building, all its floors, rooftop equipment, basement and exposed infrastructure. Replace that area with a natural continuous empty landscaped business-campus plaza: distant low buildings, dark trees, wet paving and the same blue-hour sky. Preserve exact image dimensions, camera viewpoint, lens, existing left third, overall color grade, sky and lighting. No foreground building anywhere, no new hero object, no text. This is just an unobtrusive photoreal background to place the original building layers over. Keep the sky and distant background spatially coherent.
